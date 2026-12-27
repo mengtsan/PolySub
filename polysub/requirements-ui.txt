@@ -1,0 +1,5 @@
+# venv-ui：UI 行程（不含 torch / CUDA）
+PyQt6>=6.7
+mpv>=1.0.7          # python-mpv；需要 tools\mpv\libmpv-2.dll
+nvidia-ml-py>=12.0  # 提供 pynvml（讀 VRAM，不需要 CUDA runtime）
+truststore>=0.9

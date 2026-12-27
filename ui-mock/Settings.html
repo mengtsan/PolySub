@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>偏好設定</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+body{margin:0;background:#0b0d12}
+button,select{font-family:inherit}
+a{color:#9db0ff}a:hover{color:#c7d2ff}
+</style>
+<div style="width:900px;height:620px;box-sizing:border-box;background:#1b1e26;color:#e8ebf2;font-family:Inter,'Noto Sans TC',system-ui,sans-serif;font-size:12px;border:1px solid #343a48;display:flex;flex-direction:column">
+  <div style="height:32px;display:flex;align-items:center;padding-left:12px;background:#14161c;border-bottom:1px solid #2a2f3b">
+    <span style="flex:1">偏好設定</span>
+    <a href="Main.html" aria-label="關閉" style="width:44px;height:32px;display:flex;align-items:center;justify-content:center;color:#a9b0c2;text-decoration:none;font-size:16px">×</a>
+  </div>
+  <div style="flex:1;display:flex;min-height:0">
+    <nav style="width:170px;background:#16181f;border-right:1px solid #2a2f3b;padding:6px 0;display:flex;flex-direction:column">
+      <span style="padding:7px 14px;color:#c7cee0">一般</span>
+      <span style="padding:7px 14px;color:#c7cee0">播放</span>
+      <span style="padding:7px 14px;color:#c7cee0">字幕外觀</span>
+      <span style="padding:7px 14px;color:#ffffff;background:#2c3550">辨識與翻譯</span>
+      <span style="padding:7px 14px 7px 28px;color:#8b93a7">字幕軌預設</span>
+      <span style="padding:7px 14px 7px 28px;color:#8b93a7">詞彙表</span>
+      <span style="padding:7px 14px;color:#c7cee0">GPU 與佇列</span>
+      <span style="padding:7px 14px;color:#c7cee0">字幕快取與匯出</span>
+      <span style="padding:7px 14px;color:#c7cee0">快捷鍵</span>
+    </nav>
+    <div style="flex:1;padding:14px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden">
+      <fieldset style="border:1px solid #343a48;border-radius:4px;padding:8px 12px 12px;margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;align-items:center">
+        <legend style="padding:0 6px;color:#c7cee0">語音辨識（ASR）</legend>
+        <label for="asr">模型</label>
+        <select id="asr" style="height:26px;background:#12141a;color:#e8ebf2;border:1px solid #3a4152;border-radius:3px;padding:0 6px"><option>Cohere Transcribe 2 · 2B · BF16</option></select>
+        <label for="lang">來源語言</label>
+        <div style="display:flex;gap:8px;align-items:center"><select id="lang" style="height:26px;width:200px;background:#12141a;color:#e8ebf2;border:1px solid #3a4152;border-radius:3px;padding:0 6px"><option>自動偵測後鎖定</option></select><span style="color:#8b93a7">本片：日本語（已鎖定）</span></div>
+        <span>輸出模式</span>
+        <div style="display:flex;gap:16px"><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="m" checked style="margin:0">逐字（保留語氣詞）</label><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="m" style="margin:0">clean（去贅詞）</label></div>
+        <span>前處理</span>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="margin:0">人聲強化濾鏡（高低通 + 降噪 + 動態音量）</label>
+        <span>備援</span>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="margin:0">來源語言不支援時改用 Qwen3-ASR 1.7B</label>
+      </fieldset>
+
+      <fieldset style="border:1px solid #343a48;border-radius:4px;padding:8px 12px 12px;margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;align-items:center">
+        <legend style="padding:0 6px;color:#c7cee0">翻譯（MT）</legend>
+        <label for="mt">模型</label>
+        <select id="mt" style="height:26px;background:#12141a;color:#e8ebf2;border:1px solid #3a4152;border-radius:3px;padding:0 6px"><option>Hy-MT2-7B · Q4_K_M</option></select>
+        <label for="batch">每批行數</label>
+        <div style="display:flex;gap:8px;align-items:center"><input id="batch" value="20" style="width:60px;height:24px;background:#12141a;color:#e8ebf2;border:1px solid #3a4152;border-radius:3px;padding:0 6px"><span style="color:#8b93a7">另附前文 5 行作為上下文</span></div>
+        <span>其他語言</span>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="margin:0">主字幕領先 10 分鐘後，背景補翻其他字幕軌</label>
+        <span>繁體中文</span>
+        <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" checked style="margin:0">使用台灣用語</label>
+      </fieldset>
+
+      <fieldset style="border:1px solid #343a48;border-radius:4px;padding:8px 12px 12px;margin:0;display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 12px;align-items:center">
+        <legend style="padding:0 6px;color:#c7cee0">字幕跟不上時</legend>
+        <span>行為</span>
+        <div style="display:flex;gap:16px"><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="b" checked style="margin:0">暫停等待，領先 5 秒後續播</label><label style="display:flex;gap:6px;align-items:center"><input type="radio" name="b" style="margin:0">不暫停，先顯示原文</label></div>
+      </fieldset>
+
+      <div style="display:flex;align-items:center;gap:8px;color:#8b93a7">
+        <span style="width:8px;height:8px;border-radius:4px;background:#7fd8a6" aria-hidden="true"></span>asr-worker 執行中
+        <span style="width:8px;height:8px;border-radius:4px;background:#7fd8a6;margin-left:12px" aria-hidden="true"></span>mt-server 執行中
+        <span style="margin-left:12px">VRAM 實測值顯示於「GPU 與佇列」</span>
+      </div>
+    </div>
+  </div>
+  <div style="height:48px;display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:0 14px;border-top:1px solid #2a2f3b;background:#16181f">
+    <button style="height:28px;padding:0 16px;border:1px solid #3a4152;border-radius:3px;background:#232733;color:#e8ebf2">預設值</button>
+    <span style="flex:1"></span>
+    <button style="height:28px;padding:0 20px;border:0;border-radius:3px;background:#7c95ff;color:#0b0d12;font-weight:600">確定</button>
+    <button style="height:28px;padding:0 16px;border:1px solid #3a4152;border-radius:3px;background:#232733;color:#e8ebf2">取消</button>
+    <button style="height:28px;padding:0 16px;border:1px solid #3a4152;border-radius:3px;background:#232733;color:#e8ebf2">套用</button>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,14 @@
+venv-ui/
+venv-asr/
+venv-qwen/
+tools/llama.cpp/
+tools/ffmpeg/
+tools/mpv/
+models/
+samples/
+tests/phase0/out/
+__pycache__/
+*.pyc
+.cache/
+tools/python/
+data/

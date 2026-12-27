@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>PolySub 播放器視窗</title>
+</head>
+<body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+body{margin:0;background:#000}
+button{font-family:inherit;cursor:pointer}
+a{color:#9db0ff}a:hover{color:#c7d2ff}
+</style>
+<div style="width:1440px;height:900px;box-sizing:border-box;background:#000;color:#e8ebf2;font-family:Inter,'Noto Sans TC',system-ui,sans-serif;display:flex;border:1px solid #2a2f3a;overflow:hidden;font-size:12px">
+
+  <!-- Video + overlays -->
+  <div style="position:relative;flex:1;min-width:0;background:#000">
+    <div data-picture-slot style="position:absolute;inset:0;background:#10131a;color:#3f4657;display:flex;align-items:center;justify-content:center;font-size:14px">影片畫面</div>
+
+    <!-- title bar overlay -->
+    <div style="position:absolute;left:0;right:0;top:0;height:34px;display:flex;align-items:center;gap:10px;padding:0 0 0 12px;background:rgba(0,0,0,.62)">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#7c95ff" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+      <span style="font-weight:600;color:#e8ebf2">kyoto_walk_ep03.mkv</span>
+      <span style="color:#8b93a7">1920×1080 · H.265 · AAC</span>
+      <span style="flex:1"></span>
+      <button aria-label="置頂" style="width:40px;height:34px;border:0;background:transparent;color:#a9b0c2">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 3h6l-1 7 4 3H6l4-3z"/></svg>
+      </button>
+      <button aria-label="最小化" style="width:44px;height:34px;border:0;background:transparent;color:#a9b0c2;font-size:14px">–</button>
+      <button aria-label="最大化" style="width:44px;height:34px;border:0;background:transparent;color:#a9b0c2;font-size:13px">▢</button>
+      <button aria-label="關閉" style="width:44px;height:34px;border:0;background:transparent;color:#a9b0c2;font-size:16px">×</button>
+    </div>
+
+    <!-- processing badge -->
+    <div style="position:absolute;right:12px;top:44px;display:flex;align-items:center;gap:6px;padding:4px 8px;border-radius:4px;background:rgba(0,0,0,.6);color:#c7cee0;font-size:11px">
+      <span style="width:6px;height:6px;border-radius:3px;background:#7c95ff" aria-hidden="true"></span>
+      字幕領先 06:32 · 翻譯 EN
+    </div>
+
+    <!-- right-click menu -->
+    <div style="position:absolute;left:300px;top:170px;display:flex;align-items:flex-start;gap:2px">
+      <div role="menu" aria-label="右鍵選單" style="width:220px;background:#1b1e26;border:1px solid #343a48;border-radius:6px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.6)">
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">暫停<span style="color:#6f778a">Space</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">開啟檔案…<span style="color:#6f778a">Ctrl+O</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">開啟資料夾…</div>
+        <div style="height:1px;background:#2e3442;margin:4px 0"></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">音訊<span style="color:#6f778a">›</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#ffffff;background:#2c3550">字幕<span style="color:#c7cee0">›</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">畫面<span style="color:#6f778a">›</span></div>
+        <div style="height:1px;background:#2e3442;margin:4px 0"></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">偏好設定…<span style="color:#6f778a">F5</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">影片資訊<span style="color:#6f778a">Tab</span></div>
+      </div>
+      <div role="menu" aria-label="字幕子選單" style="width:250px;margin-top:118px;background:#1b1e26;border:1px solid #343a48;border-radius:6px;padding:4px 0;box-shadow:0 8px 24px rgba(0,0,0,.6)">
+        <div style="padding:4px 14px;color:#6f778a;font-size:11px">主字幕</div>
+        <div style="display:flex;gap:8px;padding:6px 14px;color:#e8ebf2"><span style="width:12px;color:#7c95ff">✓</span>繁體中文<span style="flex:1"></span><span style="color:#6f778a">48%</span></div>
+        <div style="display:flex;gap:8px;padding:6px 14px;color:#e8ebf2"><span style="width:12px"></span>English<span style="flex:1"></span><span style="color:#6f778a">31%</span></div>
+        <div style="height:1px;background:#2e3442;margin:4px 0"></div>
+        <div style="padding:4px 14px;color:#6f778a;font-size:11px">副字幕</div>
+        <div style="display:flex;gap:8px;padding:6px 14px;color:#e8ebf2"><span style="width:12px;color:#7c95ff">✓</span>日本語（原文）</div>
+        <div style="display:flex;gap:8px;padding:6px 14px;color:#e8ebf2"><span style="width:12px"></span>關閉</div>
+        <div style="height:1px;background:#2e3442;margin:4px 0"></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">新增翻譯語言<span style="color:#6f778a">›</span></div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">匯出字幕（SRT / ASS）…</div>
+        <div style="display:flex;justify-content:space-between;padding:6px 14px;color:#e8ebf2">顯示 / 隱藏字幕<span style="color:#6f778a">S</span></div>
+      </div>
+    </div>
+
+    <!-- subtitles -->
+    <div style="position:absolute;left:0;right:0;bottom:118px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 60px;text-align:center">
+      <span style="font-size:36px;font-weight:700;line-height:1.3;color:#ffffff;text-shadow:0 0 3px #000,0 2px 6px #000">這座橋是一百年前蓋的。</span>
+      <span lang="ja" style="font-size:21px;font-weight:500;line-height:1.3;color:#f2e6a6;text-shadow:0 0 3px #000,0 2px 4px #000">この橋は百年前に建てられたんです。</span>
+    </div>
+
+    <!-- OSC -->
+    <div style="position:absolute;left:0;right:0;bottom:0;background:rgba(10,12,16,.82);padding:10px 14px 8px;display:flex;flex-direction:column;gap:6px">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-family:'JetBrains Mono',monospace;color:#e8ebf2">14:07</span>
+        <div style="position:relative;flex:1;height:5px;background:#2b303c" role="img" aria-label="進度：已播放、主字幕已翻譯、已辨識">
+          <div style="position:absolute;left:0;top:0;bottom:0;width:62%;background:#434b5e"></div>
+          <div style="position:absolute;left:0;top:0;bottom:0;width:48%;background:#6a76a0"></div>
+          <div style="position:absolute;left:0;top:0;bottom:0;width:31%;background:#7c95ff"></div>
+          <div style="position:absolute;left:31%;top:-4px;width:13px;height:13px;margin-left:-6px;border-radius:7px;background:#fff"></div>
+        </div>
+        <span style="font-family:'JetBrains Mono',monospace;color:#8b93a7">45:32</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:2px">
+        <button aria-label="暫停" style="width:36px;height:32px;border:0;background:transparent;color:#e8ebf2;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg></button>
+        <button aria-label="停止" style="width:36px;height:32px;border:0;background:transparent;color:#c7cee0;display:flex;align-items:center;justify-content:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="5" width="14" height="14"/></svg></button>
+        <button aria-label="上一句" style="width:36px;height:32px;border:0;background:transparent;color:#c7cee0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 5v14l-9-7z"/><rect x="5" y="5" width="2.5" height="14"/></svg></button>
+        <button aria-label="下一句" style="width:36px;height:32px;border:0;background:transparent;color:#c7cee0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5v14l9-7z"/><rect x="16.5" y="5" width="2.5" height="14"/></svg></button>
+        <span style="width:1px;height:18px;background:#343a48;margin:0 8px"></span>
+        <button style="height:26px;padding:0 8px;border:1px solid #3a4152;border-radius:4px;background:transparent;color:#e8ebf2;font-size:12px">主 繁中</button>
+        <button style="height:26px;padding:0 8px;border:1px solid #3a4152;border-radius:4px;background:transparent;color:#c7cee0;font-size:12px;margin-left:4px">副 日本語</button>
+        <span style="flex:1"></span>
+        <span style="color:#8b93a7;margin-right:8px">Transcribe 2 · Hy-MT2-7B</span>
+        <button aria-label="音量" style="width:32px;height:32px;border:0;background:transparent;color:#c7cee0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></button>
+        <div style="width:80px;height:4px;background:#2b303c;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:70%;background:#c7cee0"></div></div>
+        <a href="Settings.html" aria-label="偏好設定" style="width:32px;height:32px;margin-left:8px;color:#c7cee0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></a>
+        <button aria-label="側欄" style="width:32px;height:32px;border:0;background:transparent;color:#7c95ff;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M15 4v16"/></svg></button>
+        <a href="Fullscreen.html" aria-label="全螢幕" style="width:32px;height:32px;color:#c7cee0;display:flex;align-items:center;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M8 3H3v5M21 8V3h-5M3 16v5h5M16 21h5v-5"/></svg></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- docked panel -->
+  <aside style="width:330px;flex:0 0 330px;background:#14161c;border-left:1px solid #262b36;display:flex;flex-direction:column">
+    <div style="display:flex;height:34px;border-bottom:1px solid #262b36">
+      <button style="flex:1;border:0;background:#1d2029;color:#ffffff;font-size:12px;box-shadow:inset 0 -2px 0 #7c95ff">逐字稿</button>
+      <button style="flex:1;border:0;background:transparent;color:#8b93a7;font-size:12px">播放清單</button>
+      <button style="flex:1;border:0;background:transparent;color:#8b93a7;font-size:12px">詞彙表</button>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid #262b36;color:#8b93a7;font-size:11px">
+      <span>原文 日本語 → 繁中</span><span style="flex:1"></span>
+      <label style="display:flex;align-items:center;gap:4px"><input type="checkbox" checked style="accent-color:#7c95ff;margin:0">跟隨播放</label>
+    </div>
+    <div style="flex:1;overflow:hidden;display:flex;flex-direction:column">
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">13:46</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">ここが一番古い通りです。</span><span style="color:#c7cee0">這裡是最古老的街道。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">13:52</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">ここから少し歩きますね。</span><span style="color:#c7cee0">從這裡要走一小段路喔。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">13:58</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">川の音、聞こえますか？</span><span style="color:#c7cee0">聽得到河水的聲音嗎？</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029;background:#232a3d">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#7c95ff">14:05</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#dfe3ee">この橋は百年前に建てられたんです。</span><span style="color:#ffffff;font-weight:600">這座橋是一百年前蓋的。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">14:11</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">当時は木の橋だったそうです。</span><span style="color:#c7cee0">據說當時是木造的橋。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">14:19</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">春になると桜がきれいですよ。</span><span style="color:#c7cee0">到了春天櫻花很漂亮喔。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">14:26</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">じゃあ、次はお寺に行きましょう。</span><span style="color:#c7cee0">那接下來去寺廟吧。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">14:33</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#8b93a7">足元に気をつけてください。</span><span style="color:#c7cee0">請小心腳下。</span></span>
+      </div>
+      <div style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:6px 10px;border-bottom:1px solid #1d2029">
+        <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#5d6579">14:40</span>
+        <span style="display:flex;flex-direction:column;gap:1px"><span lang="ja" style="color:#5d6579">（翻譯中…）</span><span style="color:#5d6579">—</span></span>
+      </div>
+    </div>
+    <div style="border-top:1px solid #262b36;padding:8px 10px;display:flex;flex-direction:column;gap:6px;font-size:11px;color:#8b93a7">
+      <div style="display:flex;justify-content:space-between"><span>字幕軌</span><span>辨識 62%</span></div>
+      <div style="display:grid;grid-template-columns:70px minmax(0,1fr) 34px;gap:6px;align-items:center"><span style="color:#e8ebf2">繁中 主</span><div style="height:4px;background:#2b303c"><div style="height:4px;width:48%;background:#6a76a0"></div></div><span style="text-align:right">48%</span></div>
+      <div style="display:grid;grid-template-columns:70px minmax(0,1fr) 34px;gap:6px;align-items:center"><span style="color:#e8ebf2">English</span><div style="height:4px;background:#2b303c"><div style="height:4px;width:31%;background:#7c95ff"></div></div><span style="text-align:right">31%</span></div>
+      <div style="display:grid;grid-template-columns:70px minmax(0,1fr) 34px;gap:6px;align-items:center"><span style="color:#e8ebf2">한국어</span><div style="height:4px;background:#2b303c"></div><span style="text-align:right">排隊</span></div>
+    </div>
+  </aside>
+</div>
+</body>
+</html>

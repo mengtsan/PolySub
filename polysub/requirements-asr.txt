@@ -1,0 +1,8 @@
+# venv-asr：asr-worker（Python 3.12，torch cu128）
+# torch 另外用 cu128 index 安裝（見 setup.ps1）
+transformers[torch,audio] @ git+https://github.com/huggingface/transformers
+silero-vad>=5.1
+numpy
+soundfile
+huggingface_hub
+truststore>=0.9

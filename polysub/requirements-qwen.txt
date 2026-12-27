@@ -1,0 +1,8 @@
+# venv-qwen：Qwen3-ASR 備援 worker（可選）。
+# qwen-asr 固定要 transformers 4.57.x，跟 venv-asr 的 transformers main 衝突，所以獨立一個環境。
+# torch 另外用 cu128 index 安裝（見 setup.ps1）
+qwen-asr
+silero-vad>=5.1
+numpy
+soundfile
+truststore>=0.9
